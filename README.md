@@ -1,89 +1,190 @@
-# Safe Route Application (openstreetmap)
+# Object Detection Using YOLO for Safe Route Detection
 
 ## Overview
 
-This application identifies and visualizes safe driving routes between two locations based on crime data. Using Google Maps API and a local dataset, it calculates crime probabilities along possible routes and plots the routes on an interactive map using the Folium library. The application is built with Flask for the web interface.
+This application identifies and analyzes safe travel routes using YOLO-based real-time object detection and crime-risk assessment. The system combines computer vision, route safety analysis, and crime probability evaluation to estimate the safest possible route between locations.
 
-![Route Visualization](./2024-10-16_23-49.png)
+The project uses YOLO models to detect potentially risky objects from images or media files and integrates these detections with route-related crime data to generate a hybrid safety score.
 
-![Route Visualization](./2024-10-16_23-52.png)
+The application is built using Flask for the backend and provides interactive visualization and route analysis features.
+
+![Safe Route](./SafeRoute.png)
+
+
+---
 
 ## Features
 
-- **Route Selection**: Suggests alternative routes between two locations.
-- **Crime Probability**: Calculates the likelihood of encountering crime based on historical data.
-- **Interactive Map**: Displays routes on a map with crime markers at high-risk locations.
-- **Multiple Map Layers**: Users can switch between different map views such as OpenStreetMap, Stamen Terrain, and others.
-- **Route Directions**: Displays step-by-step directions with popup markers for visual guidance.
+- **YOLO-Based Object Detection**: Detects risky objects such as vehicles, crowds, and suspicious objects from images or media.
+- **Safe Route Analysis**: Evaluates safer travel routes using crime-risk and visual-risk analysis.
+- **Hybrid Risk Scoring**: Combines crime probability, YOLO detections, and travel efficiency.
+- **Interactive Map Visualization**: Displays route comparisons and safety analysis.
+- **Crime Dataset Integration**: Uses historical crime data for route safety estimation.
+- **Risk-Based Route Comparison**: Compares alternative routes based on calculated safety scores.
+- **Evaluation Metrics**: Includes confusion matrix and model evaluation analysis.
+
+---
 
 ## Prerequisites
 
 - Python 3.x
-- Required Libraries:
-  - `pandas`
-  - `numpy`
-  - `googlemaps`
-  - `folium`
-  - `Flask`
-  - `polyline`
+
+### Required Libraries
+
+- `Flask`
+- `OpenCV`
+- `NumPy`
+- `Pandas`
+- `Matplotlib`
+- `Ultralytics`
+- `YOLO`
+- `Folium`
+
+---
 
 ## Installation
 
-1. **Clone the repository**:
+### Clone the Repository
 
-   ```bash
-   git clone https://github.com/your-repo/crime-mapping.git
-   cd crime-mapping
-   ```
+```bash
+git clone https://github.com/Dhatshayani05/Object-detection-using-YOLO-for-safe-route-detection.git
+cd Object-detection-using-YOLO-for-safe-route-detection
+```
 
-2. **Install dependencies**:
+### Install Dependencies
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-3. **Set up Google Maps API Key**:
-   Replace the placeholder API key in `route.py` with your Google Maps API key:
+### Create Virtual Environment (Optional)
 
-   ```python
-   gmaps = googlemaps.Client(key='YOUR_GOOGLE_MAPS_API_KEY')
-   ```
+```bash
+python -m venv venv
+```
 
-4. **Add crime data**:
-   Ensure you have a CSV file named `Updated_Crimes.csv` in the root of your project. This file should contain crime data with latitude, longitude, and crime type columns.
+### Activate Virtual Environment
+
+#### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+#### Mac/Linux
+
+```bash
+source venv/bin/activate
+```
+
+---
 
 ## Usage
 
-1. **Start the Flask server**:
+### Start the Flask Server
 
-   ```bash
-   python app.py
-   ```
+```bash
+python app.py
+```
 
-2. **Access the web interface**:
-   Open a web browser and navigate to `http://localhost:5000/safe_route?source=<source_location>&destination=<destination_location>`, replacing `<source_location>` and `<destination_location>` with valid addresses.
+### Access the Web Interface
 
-3. **Interactive Map**:
-   The map will display up to three routes with crime markers:
+Open your browser and navigate to:
 
-   - **Red Route**: Shortest route.
-   - **Blue Route**: Alternative route.
-   - **Black Route**: Another alternative with low risk.
+```bash
+http://localhost:5000/
+```
 
-   Crime markers will appear at locations along the routes where crimes have been reported.
+### Route and Risk Analysis
+
+The system evaluates routes using:
+
+- Crime probability data
+- YOLO-based visual risk detection
+- Travel distance and duration
+- Hybrid route safety scoring
+
+The safest route is selected based on the combined risk analysis.
+
+---
+
+## YOLO-Based Detection
+
+The project uses YOLO models including:
+
+- YOLOv5
+- YOLOv7
+- YOLOv8
+- YOLOv11
+
+The system detects objects such as:
+
+- Person
+- Car
+- Truck
+- Crowds
+- Suspicious objects
+- Accident-prone situations
+
+Each detected object contributes to the overall route risk score.
+
+---
 
 ## Files
 
-- **route.py**: Contains the logic to fetch routes, calculate crime probability, and return top routes based on crime data.
-- **draw_map.py**: Plots the selected routes on an interactive Folium map and adds markers for high-crime locations.
-- **app.py**: Flask web server that serves the crime-mapped routes to users via an HTML interface.
+- **app.py**: Flask application server.
+- **route.py**: Handles route analysis and hybrid risk scoring.
+- **draw_map.py**: Generates route visualization and map plotting.
+- **yolo_risk_from_media.py**: Performs YOLO-based risk detection from images/videos.
+- **yolov5_model.py**: YOLO model loading and inference.
+- **Updated_Crimes.csv**: Crime dataset used for route safety analysis.
+- **templates/**: HTML templates for frontend rendering.
 
-## Example
+---
 
-You can test the application using a URL like this:
+## Evaluation and Analysis
 
-```bash
-http://localhost:5000/safe_route?source=FREEDOM+SQUARE+PLAYGROUND,+NY&destination=BLEECKER+PLAYGROUND,+NY
-```
+The project includes:
 
-This will calculate and display the safest routes between the two locations based on the crime data.
+- Confusion matrix evaluation
+- Route safety comparison
+- Accuracy visualization
+- Detection result analysis
+- Risk score calculation
+
+---
+
+## Research Contribution
+
+This project combines:
+
+- Computer Vision
+- Deep Learning
+- YOLO-Based Object Detection
+- Crime Risk Analysis
+- Safe Route Prediction
+
+The integration of visual threat detection with safe route analysis improves route safety estimation and creates a more intelligent public safety system.
+
+---
+
+## Future Enhancements
+
+- Live CCTV feed integration
+- Real-time threat monitoring
+- CUDA/GPU acceleration
+- GPS and navigation integration
+- Advanced deep learning threat prediction
+- Real-time traffic and crowd analysis
+
+---
+
+## Author
+
+Dhatshayani Natarajan
+
+---
+
+## License
+
+This project is developed for academic and research purposes.
